@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laura Szymczak — Digital & Social Media Marketeer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    '#17130F',
+          paper:  '#FFFCF7',
+          azure:  '#2E6F99',
+          coral:  '#FF5A44',
+          slate:  '#6E675F',
+          line:   '#E7DFD3',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+  body { background-color: #FFFCF7; }
+
+  .stamp {
+    display: inline-block;
+    transform: rotate(-3deg);
+  }
+
+  .grain {
+    background-image: radial-gradient(#17130F 0.6px, transparent 0.6px);
+    background-size: 14px 14px;
+  }
+
+  .card-hover {
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 8px 8px 0px 0px #17130F;
+  }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    height: 2px; width: 0%;
+    background: #2E6F99;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  :focus-visible {
+    outline: 2px solid #2E6F99;
+    outline-offset: 3px;
+  }
+
+  .chip {
+    border: 1.5px solid #17130F;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .chip:hover { background-color: #17130F; color: #FFFCF7; }
+
+  ::selection { background-color: #CFE6F2; color: #17130F; }
+
+  .photo-slot {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: #F3F0E9;
+    background-image: repeating-linear-gradient(135deg, #E7DFD3 0 2px, transparent 2px 14px);
+    border: 1.5px solid #17130F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+.presentation-slot {
+    position: relative;
+    background: white;
+    border: 1.5px solid #17130F;
+    overflow: hidden;
+    display: block;
+}
+.presentation-slot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+  .photo-slot img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .presentation-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+  .photo-slot .placeholder-icon {
+    color: #A79E8F;
+  }
+  .photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(23,19,15,0.82);
+    color: #FFFCF7;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+  }
+ .carousel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(23,19,15,0.8);
+    color: #FFFCF7;
+    border: none;
+    width: 32px;
+    height: 32px;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+.leadership-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.leadership-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.profile-photo {
+    object-fit: cover;
+    object-position: 75% center;
+}
+</style>
+</head>
+<body class="font-body text-ink antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display italic text-lg tracking-tight">Laura&nbsp;Szymczak</a>
+
+    <nav class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-widest">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#leadership" class="nav-link">Leadership</a>
+      <a href="#abroad" class="nav-link">Abroad</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <a href="#contact" class="hidden md:inline-block font-mono text-xs uppercase tracking-widest border border-ink px-4 py-2 hover:bg-ink hover:text-paper transition-colors">
+      Let's talk
+    </a>
+
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5">
+      <span class="block w-6 h-0.5 bg-ink"></span>
+      <span class="block w-6 h-0.5 bg-ink"></span>
+    </button>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-paper px-6 py-6 flex flex-col gap-5 font-mono text-sm uppercase tracking-widest">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#abroad">Abroad</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="pt-40 pb-24 px-6 md:px-10 max-w-6xl mx-auto">
+  <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-6">Digital &amp; Social Media Marketeer — Amsterdam, NL</p>
+
+  <h1 class="font-display font-medium leading-[0.95] text-[13vw] md:text-[6.2rem] tracking-tight">
+    I turn <span class="italic stamp text-coral">scroll-stops</span><br class="hidden md:block"> into <span class="italic">strategy.</span>
+  </h1>
+
+  <p class="mt-8 max-w-xl text-slate text-lg leading-relaxed">
+    Creative Business graduate who's spent three years running content calendars, reading the numbers behind them, and leading the teams that make them happen — across 25+ channels and five European markets.
+  </p>
+
+  <div class="mt-10 flex flex-wrap gap-4">
+    <a href="#work" class="font-mono text-xs uppercase tracking-widest bg-ink text-paper px-6 py-3.5 hover:bg-azure transition-colors">View my work →</a>
+    <a href="#contact" class="font-mono text-xs uppercase tracking-widest border border-ink px-6 py-3.5 hover:bg-ink hover:text-paper transition-colors">Get in touch</a>
+  </div>
+
+  <!-- stat bar, styled like a profile bio -->
+  <div class="mt-20 grid grid-cols-2 md:grid-cols-4 border-t border-b border-line divide-x divide-line">
+    <div class="py-6 pr-4">
+      <p class="font-display text-4xl counter" data-target="25">0</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-slate mt-1">Channels managed</p>
+    </div>
+    <div class="py-6 pl-4 md:pl-6">
+      <p class="font-display text-4xl counter" data-target="15">0</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-slate mt-1">Creators led</p>
+    </div>
+    <div class="py-6 pr-4 md:pl-4 border-t md:border-t-0 border-line md:border-l">
+      <p class="font-display text-4xl"><span class="counter" data-target="800">0</span>+</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-slate mt-1">Followers grown</p>
+    </div>
+    <div class="py-6 pl-4 border-t md:border-t-0 border-line">
+      <p class="font-display text-4xl"><span class="counter" data-target="3">0</span>+</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-slate mt-1">Years of experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="px-6 md:px-10 max-w-6xl mx-auto py-24 border-t border-line">
+
+  <div class="grid md:grid-cols-12 gap-10 items-start">
+
+    <!-- LEFT COLUMN -->
+    <div class="md:col-span-5">
+
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">
+        01 — About
+      </p>
+
+      <h2 class="font-display text-4xl leading-tight mb-10">
+        A bit of<br><span class="italic">context.</span>
+      </h2>
+
+      <div class="photo-slot aspect-[3/4]">
+        <img 
+          class="profile-photo"
+          src="images/me.png" 
+          alt="Laura with propedeutic certificate"
+        >
+      </div>
+
+      <p class="font-mono text-[10px] uppercase tracking-widest text-slate mt-3">
+        Me and my Propedeutic Certificate,
+        I had to use this pic, because my course hasn't had a ceremony yet,
+        but I promise I graduated please believe me.
+      </p>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="md:col-span-7 mt-0 md:mt-[9.5rem] space-y-6 text-slate text-lg leading-relaxed">
+
+      <p>
+        I'm a <span class="text-ink font-medium">BA Creative Business</span> graduate from NHL Stenden University of Applied Sciences (2022-2026), currently based in Amsterdam. Creative Business trained me to sit between the creative and the commercial, reading a content calendar the same way I'd read a P&amp;L.
+      </p>
+
+      <p>
+        Along the way I picked up an <span class="text-ink font-medium">Integrated Digital Marketing</span> minor in Thailand, where I built a client-facing digital strategy and website, and an <span class="text-ink font-medium">Entrepreneurship in Action</span> minor in Bali, where I co-founded a startup concept from a blank page to a validated pitch.
+      </p>
+
+      <p>
+        Most recently, I was a Social Media Intern at <span class="text-ink font-medium">The Social Hub</span>, a hybrid-model hospitality brand operating across 21 European locations, supporting global content strategy and running an independent research project on what actually drives algorithmic reach.
+      </p>
+
+      <p>
+        Outside of my internship, I've led two student associations as President (UFWH - Universities Fighting World Hunger and VSL - Vietnamese Students in Leeuwarden), managed a 15-person content team, and represented 1,300 students to my university's Executive Board. I'm fluent in English and Vietnamese (native), with working German, and I'm building my Dutch.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="px-6 md:px-10 max-w-6xl mx-auto py-24 border-t border-line">
+  <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">02 — Skills</p>
+  <h2 class="font-display text-4xl leading-tight mb-14">What I bring<br><span class="italic">to the table.</span></h2>
+
+  <div class="grid md:grid-cols-2 gap-x-12 gap-y-14">
+    <div>
+      <h3 class="font-mono text-xs uppercase tracking-widest text-slate mb-4 pb-3 border-b border-line">Content &amp; Strategy</h3>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="chip px-4 py-2 rounded-full text-sm">Content Calendars</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Campaign Management</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Copywriting</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Community Management</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Trend Research</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Influencer Collaboration</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-mono text-xs uppercase tracking-widest text-slate mb-4 pb-3 border-b border-line">Analytics &amp; Tools</h3>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="chip px-4 py-2 rounded-full text-sm">Sprout Social</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Performance Reporting</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Canva</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">CapCut</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Microsoft Office / Google Workspace</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Google Analytics (GA4) - learning</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-mono text-xs uppercase tracking-widest text-slate mb-4 pb-3 border-b border-line">Leadership &amp; Ops</h3>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="chip px-4 py-2 rounded-full text-sm">Team Leadership</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Stakeholder Management</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Cross-functional Coordination</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Event Production</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Budget Management</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-mono text-xs uppercase tracking-widest text-slate mb-4 pb-3 border-b border-line">Languages</h3>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="chip px-4 py-2 rounded-full text-sm">Vietnamese - Native</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">English - Fluent (C1)</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">German - Conversational (B1)</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Polish - Basic (A2)</span>
+        <span class="chip px-4 py-2 rounded-full text-sm">Dutch - Basic (A1)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="px-6 md:px-10 max-w-6xl mx-auto py-24 border-t border-line">
+  <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">03 — Selected Work</p>
+  <h2 class="font-display text-4xl leading-tight mb-14">Things I've<br><span class="italic">shipped.</span></h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <!-- Project 1 -->
+    <article class="card-hover border border-ink bg-white p-7 flex flex-col">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-azure mb-4">Research · Dec 2025 · The Social Hub</p>
+      <h3 class="font-display text-2xl leading-snug mb-3">Cracking the Reels algorithm across 5 hubs</h3>
+      <p class="text-slate text-sm leading-relaxed flex-1">
+        Coded and analysed 73 organic Instagram Reels across global and regional channels to test whether content source, production quality, and camera angle actually drive algorithmic reach, using chi-square tests and t-tests.
+      </p>
+      <ul class="font-mono text-xs text-ink mt-5 space-y-1.5">
+        <li>→ 3rd-person framing maximised reach &amp; shares</li>
+        <li>→ Lo-Fi matched Hi-Fi performance at a fraction of the cost</li>
+        <li>→ Findings shaped a Creator Partnership Framework</li>
+      </ul>
+      <a href="https://drive.google.com/drive/folders/11YCqaj8UqoRF3VzFqiv5uJc753uAPq3R?usp=share_link" target="_blank" rel="noopener" class="font-mono text-[11px] uppercase tracking-widest mt-6 pt-4 border-t border-line inline-flex items-center gap-1.5 hover:text-azure transition-colors">
+        Read the full research report →
+      </a>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="card-hover border border-ink bg-white p-7 flex flex-col">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-azure mb-4">Social Strategy · 2024–2026 · NHL Stenden</p>
+      <h3 class="font-display text-2xl leading-snug mb-3">Growing a program's voice, post by post</h3>
+      <p class="text-slate text-sm leading-relaxed flex-1">
+        Led a 15-person content team for the Creative Business program, rebuilt the content calendar across Instagram and TikTok, and implemented trend-based research to keep the brand relevant to its own students.
+      </p>
+      <ul class="font-mono text-xs text-ink mt-5 space-y-1.5">
+        <li>→ +800 followers grown organically</li>
+        <li>→ +40% engagement through targeted content</li>
+        <li>→ 15 creators managed weekly</li>
+      </ul>
+      <a href="https://www.instagram.com/nhlstenden.cb/" target="_blank" rel="noopener" class="font-mono text-[11px] uppercase tracking-widest mt-6 pt-4 border-t border-line inline-flex items-center gap-1.5 hover:text-azure transition-colors">
+        @nhlstenden.cb on Instagram →
+      </a>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="card-hover border border-ink bg-white p-7 flex flex-col">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-azure mb-4">Leadership · 2022–2025 · UFWH &amp; VSL</p>
+      <h3 class="font-display text-2xl leading-snug mb-3">Turning two associations into a movement</h3>
+      <p class="text-slate text-sm leading-relaxed flex-1">
+        As President of two student associations, directed cross-functional Marketing and Events teams through 15 cultural and charity initiatives, including the Full Moon Festival and Christmas Food Drive, while welcoming 50+ new international students each year.
+      </p>
+      <ul class="font-mono text-xs text-ink mt-5 space-y-1.5">
+        <li>→ 15 cultural events planned &amp; executed</li>
+        <li>→ 50+ students welcomed per intake</li>
+        <li>→ €250+ raised for Port Alfred Soup Kitchen</li>
+      </ul>
+      <a href="https://www.linkedin.com/in/laura-szymczak-02710ls/details/experience/" target="_blank" rel="noopener" class="font-mono text-[11px] uppercase tracking-widest mt-6 pt-4 border-t border-line inline-flex items-center gap-1.5 hover:text-azure transition-colors">
+        See full experience on LinkedIn →
+      </a>
+    </article>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="px-6 md:px-10 max-w-6xl mx-auto py-24 border-t border-line">
+  <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">04 — Leadership &amp; Activities</p>
+  <h2 class="font-display text-4xl leading-tight mb-4">Life outside<br><span class="italic">the classroom.</span></h2>
+  <p class="text-slate text-lg max-w-2xl mb-14">
+    Four years of NHL Stenden were personally really meaningful as I’ve had so many opportunities to grow while being able to help others. 
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- Leadership 1 -->
+    <article class="border border-ink bg-white flex flex-col">
+      <div class="photo-slot leadership-photo carousel">
+
+  <div class="carousel-slide active">
+    <img src="images/vsl-congress.png" alt="VSL event">
+    <span class="photo-caption">
+      Fifth Congress of the VSA in the NL, Term 23-25
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-business-seminar.png" alt="VSL event">
+    <span class="photo-caption">
+      Business Seminar at the World Trade Center Leeuwarden
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-dutch-workshop.png" alt="VSL event">
+    <span class="photo-caption">
+      Dutch Workshop for Vietnamese Students in Leeuwarden
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-first-meeting.png" alt="VSL event">
+    <span class="photo-caption">
+      First Meeting September Intake
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-international-day.png" alt="VSL event">
+    <span class="photo-caption">
+      International Day at NHL Stenden
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-sinterklaas.png" alt="VSL event">
+    <span class="photo-caption">
+      Sinterklaas Celebration
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/vsl-welcome-month.png" alt="VSL event">
+    <span class="photo-caption">
+      Welcome Month Campaign for new Vietnamese Students
+    </span>
+  </div>
+
+
+  <button class="carousel-prev">←</button>
+  <button class="carousel-next">→</button>
+
+</div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">President · Jan 2023 – Jan 2025</p>
+        <h3 class="font-display text-xl leading-snug mb-2">VSL - Vietnamese Students in Leeuwarden</h3>
+        <p class="text-slate text-sm leading-relaxed">
+          Directed community events (e.g. Welcome Month, Full Moon Festival, Lunar New Year, etc.) to build a home away from home for Vietnamese students, while representing VSL at official functions including a business seminar at the World Trade Center Leeuwarden.
+        </p>
+      </div>
+    </article>
+
+    <!-- Leadership 2 -->
+    <article class="border border-ink bg-white flex flex-col">
+      <div class="photo-slot leadership-photo carousel">
+
+  <div class="carousel-slide active">
+    <img src="images/ufwh-hfh.png" alt="Hoops For Hunger">
+    <span class="photo-caption">
+      Hoops For Hunger fundraiser
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/ufwh-food-drive.png" alt="Christmas Food Drive">
+    <span class="photo-caption">
+      Christmas Food Drive
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/ufwh-conference.png" alt="Green Office Conference">
+    <span class="photo-caption">
+      Green Office Conference
+    </span>
+  </div>
+
+  <button class="carousel-prev">←</button>
+  <button class="carousel-next">→</button>
+
+</div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">President · Nov 2022 – Nov 2024</p>
+        <h3 class="font-display text-xl leading-snug mb-2">UFWH NL - Universities Fighting World Hunger</h3>
+        <p class="text-slate text-sm leading-relaxed">
+          Coordinated fundraising activations (e.g. Hoops for Hunger, Christmas Food Drive, Cookie Decoration, etc) with partner student associations across Leeuwarden, raising food and funds for the Port Alfred Soup Kitchen in South Africa.
+        </p>
+      </div>
+    </article>
+
+    <!-- Leadership 3 -->
+    <article class="border border-ink bg-white flex flex-col">
+      <div class="photo-slot leadership-photo carousel">
+
+  <div class="carousel-slide active">
+    <img src="images/cb-ig.jpg" alt="CB IG">
+    <span class="photo-caption">
+      Creative Business Instagram page
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/cb-promo.png" alt="CB Promotion Team">
+    <span class="photo-caption">
+      CB Promotion Team
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/nhl-webinar.png" alt="Spotlight On Webinar">
+    <span class="photo-caption">
+      Spotlight On Webinar
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+    <img src="images/cb-ssw.png" alt="Study Start Week">
+    <span class="photo-caption">
+      Study Start Week
+    </span>
+  </div>
+
+  <button class="carousel-prev">←</button>
+  <button class="carousel-next">→</button>
+
+</div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">Social Media Manager · Aug 2024 – Aug 2025</p>
+        <h3 class="font-display text-xl leading-snug mb-2">Creative Business Social Media & Promotion Team</h3>
+        <p class="text-slate text-sm leading-relaxed">
+          Contributed to the programme's visibility through social media, webinars, Open Days, Study Start Week, and promotional campaigns. Led a 15-person content team while creating content strategies that helped strengthen student engagement and programme awareness.
+        </p>
+      </div>
+    </article>
+
+    <!-- Leadership 4 -->
+    <article class="border border-ink bg-white flex flex-col">
+      <div class="photo-slot leadership-photo carousel">
+
+  <div class="carousel-slide active">
+    <img src="images/nhl-modelling.png" alt="NHL modelling">
+    <span class="photo-caption">
+      Home Of The Originals photoshoot
+    </span>
+  </div>
+
+
+  <div class="carousel-slide">
+    <img src="images/nhl-openday-mar.png" alt="Open Day March">
+    <span class="photo-caption">
+      Open Day March 2023
+    </span>
+  </div>
+
+
+  <div class="carousel-slide">
+    <img src="images/nhl-openday-nov.png" alt="Open Day November">
+    <span class="photo-caption">
+      Open Day November
+    </span>
+  </div>
+
+
+  <div class="carousel-slide">
+    <img src="images/nhl-openday-novv.png" alt="Open Day">
+    <span class="photo-caption">
+      NHL Stenden Open Day
+    </span>
+  </div>
+
+  <div class="carousel-slide">
+
+  <a 
+    href="https://www.youtube.com/watch?v=bD1eqof417A&list=PLYlrEu3hWv-Ut0ALIjWcbUrhujRb7ge5I&index=6"
+    target="_blank"
+    rel="noopener"
+  >
+
+    <img 
+      src="images/podcast.png"
+      alt="Good To Be Here podcast series"
+    >
+
+    <span class="photo-caption">
+      Check out the "Good To Be Here" podcast series →
+    </span>
+
+  </a>
+
+</div>
+
+
+  <button class="carousel-prev">←</button>
+  <button class="carousel-next">→</button>
+
+</div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">Student Ambassador · Sep 2022 – Present</p>
+        <h3 class="font-display text-xl leading-snug mb-2">NHL Stenden</h3>
+        <p class="text-slate text-sm leading-relaxed">
+          Hosted Open Days, pre-arrival webinars, and returning guest spots on the “Good to be here” podcast, while appearing in university marketing campaigns and photoshoots such as Home Of The Originals.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- EDUCATION ABROAD -->
+<section id="abroad" class="px-6 md:px-10 max-w-6xl mx-auto py-24 border-t border-line">
+  <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">05 — Education Abroad</p>
+  <h2 class="font-display text-4xl leading-tight mb-4">Two minors,<br><span class="italic">two continents.</span></h2>
+  <p class="text-slate text-lg max-w-2xl mb-14">
+    Part of Creative Business at NHL Stenden meant taking the classroom on the road, first to Thailand, then to Indonesia.
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- Abroad 1: Thailand -->
+    <article class="border border-ink bg-white">
+      <a href="https://canva.link/nu9j8sv8es3oebo" target="_blank" class="presentation-slot group">
+
+  <img src="images/thailand.png" alt="Thailand presentation">
+
+  <span class="photo-caption">
+    View presentation →
+  </span>
+
+</a>
+      <div class="p-7">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">Stenden Thailand · Feb – Apr 2025</p>
+        <h3 class="font-display text-2xl leading-snug mb-3">Integrated Digital Marketing</h3>
+        <p class="text-slate text-sm leading-relaxed mb-4">
+  Analysed a real client's digital marketing strategy and built out the web design, content writing, and graphic direction myself.
+  My strategy pitch and
+  <a href="https://www.holidayhausbkk.com"
+     target="_blank"
+     rel="noopener"
+     class="text-azure hover:underline">
+     website
+  </a>
+  were the ones the client (Holiday Haus) chose to move forward with.
+</p>
+        <div class="pt-4 border-t border-line">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-slate mb-2">What I took away</p>
+          <p class="text-sm text-ink">End-to-end digital strategy execution, real client management, and working effectively inside an intercultural team.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Abroad 2: Bali -->
+    <article class="border border-ink bg-white">
+      <a href="https://canva.link/3rx64xwrgxyzwwg" target="_blank" class="presentation-slot group">
+
+  <img src="images/bali.png" alt="Bali presentation">
+
+  <span class="photo-caption">
+    View presentation →
+  </span>
+
+</a>
+      <div class="p-7">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-azure mb-2">Untrim International · Apr – Jun 2025</p>
+        <h3 class="font-display text-2xl leading-snug mb-3">Entrepreneurship in Action</h3>
+        <p class="text-slate text-sm leading-relaxed mb-4">
+          Co-created a startup concept (Scootiki Inkorporation) from a blank page with an international team, running real market validation on the ground in Bali and pitching a full business model to close the program.
+        </p>
+        <div class="pt-4 border-t border-line">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-slate mb-2">What I took away</p>
+          <p class="text-sm text-ink">Business modelling under real uncertainty, cultural adaptability, and what it actually takes to turn an idea into a viable pitch.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+<section id="contact" class="px-6 md:px-10 max-w-6xl mx-auto py-28 border-t border-line">
+  <div class="grid md:grid-cols-12 gap-10 items-end">
+    <div class="md:col-span-7">
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-azure mb-3">06 — Contact</p>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95]">
+        Let's grow<br><span class="italic">something.</span>
+      </h2>
+      <p class="text-slate text-lg mt-6 max-w-md">
+        Open to junior marketing, social, and digital channel roles across the Netherlands. Based in Amsterdam, happy to chat over a mango or strawberry matcha (or a call would also work).
+      </p>
+    </div>
+
+    <div class="md:col-span-5 flex flex-col gap-4">
+      <a href="mailto:phuonglinh7102@gmail.com" class="group flex items-center justify-between border border-ink px-6 py-4 hover:bg-ink hover:text-paper transition-colors">
+        <span class="font-mono text-sm">Email</span>
+        <span class="font-display italic">phuonglinh7102@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/laura-szymczak-02710ls/" target="_blank" rel="noopener" class="group flex items-center justify-between border border-ink px-6 py-4 hover:bg-ink hover:text-paper transition-colors">
+        <span class="font-mono text-sm">LinkedIn</span>
+        <span class="font-display italic">/in/laura-szymczak</span>
+      </a>
+      <div class="flex items-center justify-between border border-ink px-6 py-4">
+        <span class="font-mono text-sm">Location</span>
+        <span class="font-display italic">Amsterdam, NL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-line flex flex-col md:flex-row gap-2 justify-between items-center">
+  <p class="font-mono text-xs text-slate">© Laura Szymczak</p>
+  <p class="font-mono text-xs text-slate">Built with care, in Amsterdam.</p>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  // active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const setActive = () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 120;
+      if (window.scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', setActive);
+  setActive();
+
+  // animated stat counters
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.counter');
+  const animateCounter = (el) => {
+    const target = parseInt(el.dataset.target, 10);
+    if (prefersReducedMotion) { el.textContent = target; return; }
+    const duration = 900;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => observer.observe(c));
+  document.querySelectorAll('.carousel').forEach(carousel => {
+
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  const next = carousel.querySelector('.carousel-next');
+  const prev = carousel.querySelector('.carousel-prev');
+
+  let current = 0;
+
+  function showSlide(index) {
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+  }
+
+  next.addEventListener('click', () => {
+    let nextIndex = (current + 1) % slides.length;
+    showSlide(nextIndex);
+  });
+
+  prev.addEventListener('click', () => {
+    let prevIndex = (current - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
+  });
+
+});
+</script>
+
+</body>
+</html>
